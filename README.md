@@ -4,6 +4,14 @@
 
 [**Descargar POCmram para Windows x64 (ZIP)**](https://github.com/GarrasDePantera/POCmram/releases/latest/download/POCmram-Windows-x64.zip) · [Ver versiones](https://github.com/GarrasDePantera/POCmram/releases)
 
+## Novedades de la versión 1.1.0
+
+Abre **Guía rápida** para elegir un modo según tu tarea. En **POCcore** ahora puedes arrastrar dos archivos para compararlos o usar `--compare` desde un script. La app también busca actualizaciones mientras está en la bandeja.
+
+Si ya tienes la versión 1.0.0, abre la ventana y pulsa **Actualizar**. Para una instalación nueva usa el ZIP de Windows.
+
+[Notas de la versión](https://github.com/GarrasDePantera/POCmram/releases/tag/v1.1.0) · [Código fuente de la app e instrucciones de compilación](https://github.com/GarrasDePantera/POCmram/releases/download/v1.1.0/POCmram-fuentes-1.1.0.zip)
+
 ## Qué puedes hacer
 
 - **Ver** el uso de RAM y memoria gráfica, y consultar qué aplicaciones utilizan la GPU.
