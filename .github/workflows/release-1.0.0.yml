@@ -1,0 +1,25 @@
+name: Publicar POCmram 1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['dist/1.0.0.zip.b64']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verificar paquete y extraer el launcher
+        run: |
+          base64 --decode dist/1.0.0.zip.b64 > POCmram-Windows-x64.zip
+          echo '4b57c4f9263f7affe877a36d7cc7b96a7b0be127dbf625542b28c832c01ccb72  POCmram-Windows-x64.zip' | sha256sum -c -
+          unzip -p POCmram-Windows-x64.zip 'Launcher POCmram.exe' > POCmram.exe
+          echo '0dcaf06d298fc481b7cd0f616d84db0582323594e72a0dee0f8c7a24afef5a7c  POCmram.exe' | sha256sum -c -
+      - name: Publicar en GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0 POCmram.exe POCmram-Windows-x64.zip --target "$GITHUB_SHA" --title 'POCmram 1.0.0 con POCcore · Windows x64' --notes 'Descarga POCmram-Windows-x64.zip, extrae todos los archivos y abre Launcher POCmram.exe. Conserva CREDITOS.txt junto al launcher. Si usabas una versión anterior, ciérrala primero con Cerrar. El archivo POCmram.exe es para el actualizador.'
